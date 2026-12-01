@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dwdoronganweteng — Motion &amp; Kamera</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #0d0d12; color: #f5f2ea; min-height: 100vh;
+    overflow-x: hidden; display: flex; flex-direction: column;
+  }
+  .blob { position: fixed; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; z-index: 0; }
+  .b1 { width: 340px; height: 340px; background: #ff5c38; top: -80px; left: -80px; }
+  .b2 { width: 300px; height: 300px; background: #2f6bff; bottom: -60px; right: -40px; }
+  .b3 { width: 180px; height: 180px; background: #ffc93c; top: 42%; left: 62%; opacity: .35; }
+  main { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 48px 20px; }
+  .eyebrow { letter-spacing: .35em; text-transform: uppercase; font-size: 12px; color: #ffc93c; margin-bottom: 18px; }
+  h1 { font-size: clamp(42px, 9vw, 96px); line-height: .95; font-weight: 800; letter-spacing: -0.02em; }
+  h1 .word { display: inline-block; overflow: hidden; vertical-align: bottom; }
+  h1 .word span { display: inline-block; }
+  h1 .accent { color: #ff5c38; }
+  p.lead { margin-top: 22px; font-size: clamp(16px, 2.4vw, 20px); color: #c9c6bd; max-width: 560px; line-height: 1.6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+  .chip { border: 1px solid #3a3a44; background: #17171e; border-radius: 999px;
+    padding: 8px 16px; font-size: 14px; color: #e8e5de; }
+  .cta { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  a.btn { text-decoration: none; padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+  a.primary { background: #ff5c38; color: #fff; }
+  a.ghost { border: 1px solid #55555f; color: #f5f2ea; }
+  footer { position: relative; z-index: 1; text-align: center; padding: 22px; color: #8a877f; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <main>
+    <div class="eyebrow" id="eyebrow">Halo, saya</div>
+    <h1 id="title"><span class="word"><span>dwdorongan</span></span><span class="word accent"><span>weteng</span></span></h1>
+    <p class="lead" id="lead">Asisten &amp; studio motion graphics — animasi web, video, dan kontrol kamera. Dibangun dengan GSAP, HyperFrames, dan Remotion.</p>
+    <div class="chips" id="chips">
+      <span class="chip">GSAP</span><span class="chip">HyperFrames</span><span class="chip">Remotion</span>
+      <span class="chip">MotionCtrl</span><span class="chip">CameraCtrl</span><span class="chip">Seedance</span>
+    </div>
+    <div class="cta" id="cta">
+      <a class="btn primary" href="#title">Lihat Motion</a>
+      <a class="btn ghost" href="https://github.com">GitHub</a>
+    </div>
+  </main>
+  <footer>Dibuat 1 Desember 2026 — dwdoronganweteng</footer>
+  <script src="gsap.min.js"></script>
+  <script>
+    // Animasi intro: huruf naik satu-satu, lalu elemen lain menyusul.
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.from("#eyebrow", { y: 16, opacity: 0, duration: .6 })
+      .from("#title .word span", { yPercent: 110, duration: .9, stagger: .12 }, "-=.2")
+      .from("#lead", { y: 20, opacity: 0, duration: .7 }, "-=.4")
+      .from("#chips .chip", { y: 14, opacity: 0, duration: .45, stagger: .07 }, "-=.35")
+      .from("#cta a", { y: 14, opacity: 0, duration: .45, stagger: .1 }, "-=.25")
+      .to(".b1", { x: 40, y: 30, duration: 6, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0)
+      .to(".b2", { x: -30, y: -25, duration: 7, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+    document.querySelector(".primary").addEventListener("click", (e) => {
+      e.preventDefault();
+      gsap.fromTo("#title .word span", { yPercent: 0 }, { yPercent: -8, duration: .18, yoyo: true, repeat: 1, stagger: .06, ease: "power2.inOut" });
+    });
+  </script>
+</body>
+</html>
